@@ -27,6 +27,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && chown $USER_UID:$USER_GID /workspace /data \
     && rm -rf /var/lib/apt/lists/*
 
+# Install uv system-wide
+RUN curl -LsSf https://astral.sh/uv/install.sh | UV_INSTALL_DIR=/usr/local/bin sh
+ENV UV_LINK_MODE=copy
+
 # Switch default user
 USER $USERNAME
 
