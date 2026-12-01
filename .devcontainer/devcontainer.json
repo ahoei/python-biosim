@@ -1,0 +1,29 @@
+{
+    "name": "Debian Development Environment",
+    "build": {
+        "context": "..",
+        "dockerfile": "Containerfile",
+        "args": {
+            "USERNAME": "vscode",
+            "USER_UID": "1000",
+            "USER_GID": "1000"
+        }
+    },
+    "workspaceFolder": "/workspace",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+    "mounts": [
+        "source=${devcontainerId}-data,target=/data,type=volume"
+    ],
+    "postCreateCommand": "bash .devcontainer/initialize.sh",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.vscode-json",
+                "ms-vscode.makefile-tools"
+            ]
+        }
+    },
+    "remoteUser": "vscode"
+}
+
+

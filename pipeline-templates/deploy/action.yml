@@ -1,0 +1,13 @@
+
+name: Production Deployment Pipeline
+description: Validate and deploy a tagged release to production
+
+runs:
+  using: composite
+  steps:
+    - name: Run mandatory CI validation
+      uses: ./pipeline-templates/ci
+
+    - name: Deploy to production
+      shell: bash
+      run: make deploy-production

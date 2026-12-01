@@ -1,0 +1,21 @@
+name: CI Pipeline
+description: Run mandatory quality and validation checks
+
+runs:
+  using: composite
+  steps:
+    - name: Lint
+      shell: bash
+      run: make lint
+
+    - name: Test
+      shell: bash
+      run: make test
+
+    - name: Security scan
+      shell: bash
+      run: make security
+
+    - name: Build
+      shell: bash
+      run: make build
