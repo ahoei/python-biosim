@@ -1,5 +1,5 @@
 [project]
-name = "python_project"
+name = "python-project"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -27,14 +27,37 @@ dev = [
     "tox-uv>=1.37.11",
 ]
 
+
+
 [tool.semantic_release]
 version_toml = ["pyproject.toml:project.version"]
-branch = "main"
+
 tag_format = "v{version}"
 commit_message = "chore(release): {version} [skip ci]"
-build_command = "uv build"
-allow_zero_version = true
 commit_parser = "conventional"
+
+allow_zero_version = true
+major_on_zero = false
+
+# Keep uv.lock synchronized with the version change
+build_command = """
+uv lock --upgrade-package "$PACKAGE_NAME"
+git add uv.lock
+uv build --out-dir dist/
+"""
+
+[tool.semantic_release.branches.main]
+match = "^main$"
+prerelease = true
+prerelease_token = "beta"
+
+[tool.semantic_release.remote]
+type = "github"
+token = { env = "GH_TOKEN" }
+
+[tool.semantic_release.publish]
+upload_to_vcs_release = true
+
 
 
 [tool.pytest.ini_options]

@@ -10,4 +10,4 @@ runs:
 
     - name: Deploy to production
       shell: bash
-      run: make deploy-production
+      run: echo "Deploying version ${{ github.ref_name }}"
