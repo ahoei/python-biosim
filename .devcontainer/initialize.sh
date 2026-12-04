@@ -28,7 +28,7 @@ if ! command -v uv &> /dev/null; then
     exit 1
 fi
 
-uv sync
+uv sync --all-groups
 
 echo "Python environment:"
 uv run python --version
