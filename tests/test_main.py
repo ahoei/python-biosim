@@ -1,4 +1,5 @@
 """Dummy test for main"""
+
 from python_project import main
 
 

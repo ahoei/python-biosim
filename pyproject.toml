@@ -89,14 +89,14 @@ requires = ["tox>=4.22.0", "tox-uv"]
 env_list = ["py313", "lint"]
 
 [tool.tox.env_run_base]
-dependency_groups = ["test"]
+dependency_groups = ["dev"]
 commands = [
     ["pytest", "--cov=python_project", "--cov-report=term-missing"],
 ]
 
 [tool.tox.env.lint]
 skip_install = true
-dependency_groups = ["lint"]
+dependency_groups = ["dev"]
 commands = [
     ["ruff", "check", "."],
     ["ruff", "format", "--check", "."],
