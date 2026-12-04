@@ -12,6 +12,10 @@ runs:
       shell: bash
       run: make test
 
+    - name: Coverage
+      shell: bash
+      run: make coverage
+
     - name: Security scan
       shell: bash
       run: make security
