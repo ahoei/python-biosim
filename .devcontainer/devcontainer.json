@@ -1,5 +1,5 @@
 {
-    "name": "Debian Development Environment",
+    "name": "Python Development Environment",
     "build": {
         "context": "..",
         "dockerfile": "Containerfile",

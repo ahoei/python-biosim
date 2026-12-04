@@ -20,5 +20,18 @@ ls -ld /data
 echo "Git version:"
 git --version
 
+# Initialize Python project using uv
+echo "Syncing project dependencies and installing package..."
+
+if ! command -v uv &> /dev/null; then
+    echo "ERROR: uv is not installed or not available in PATH"
+    exit 1
+fi
+
+uv sync
+
+echo "Python environment:"
+uv run python --version
+
 echo "Development environment initialized!"
 echo "=================================="
