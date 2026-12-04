@@ -33,5 +33,8 @@ uv sync --all-groups
 echo "Python environment:"
 uv run python --version
 
+echo "Install git hooks"
+uv run pre-commit install
+
 echo "Development environment initialized!"
 echo "=================================="
