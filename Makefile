@@ -6,14 +6,20 @@
 
 .DEFAULT_GOAL := help
 SHELL         := /bin/bash
+.SHELLFLAGS   := -eu -o pipefail -c
 
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
 
-PROJECT       ?= project
+PROJECT       ?= python-project
 ENV           ?= development
 VERSION       ?= latest
+PYTHON        ?= 3.13
+SCRIPT        ?= python-project
+
+UV            := uv
+PRE_COMMIT    := $(UV) run pre-commit
 
 # ---------------------------------------------------------------------------
 # Help
@@ -30,24 +36,56 @@ help: ## Show available commands
 # ---------------------------------------------------------------------------
 
 .PHONY: install
-install: ## Install project dependencies
+install: ## Install project and development dependencies
 	@echo "[INSTALL] Installing dependencies..."
+	uv sync --all-groups
+
+.PHONY: lock
+lock: ## Update dependency lockfile
+	@echo "[LOCK] Updating dependencies..."
+	uv lock
+
+.PHONY: sync
+sync: ## Install dependencies using the committed lockfile
+	@echo "[SYNC] Synchronizing locked dependencies..."
+	uv sync --locked --all-groups
 
 # ---------------------------------------------------------------------------
 # Quality assurance
 # ---------------------------------------------------------------------------
 
 .PHONY: lint
-lint: ## Run code linting
-	@echo "[LINT] Running linter..."
+lint: ## Run Ruff lint checks
+	@echo "[LINT] Running Ruff..."
+	uv run ruff check .
 
 .PHONY: format
 format: ## Format source code
 	@echo "[FORMAT] Formatting source code..."
+	uv run ruff format .
+
+.PHONY: format-check
+format-check: ## Check formatting without modifying files
+	@echo "[FORMAT] Checking formatting..."
+	uv run ruff format --check .
+
+.PHONY: check
+check: ## Run complete Tox validation
+	@echo "[CHECK] Running Tox..."
+	uv run tox
+
+# ---------------------------------------------------------------------------
+# Testing
+# ---------------------------------------------------------------------------
 
 .PHONY: test
-test: ## Run automated tests
+test: ## Run automated tests with coverage
 	@echo "[TEST] Running test suite..."
+	uv run pytest --cov=python_project --cov-report=term-missing
+
+.PHONY: coverage
+coverage: ## Generate HTML coverage report
+	uv run pytest --cov=python_project --cov-report=term-missing --cov-report=html
 
 .PHONY: security
 security: ## Run security check
@@ -58,20 +96,23 @@ security: ## Run security check
 # ---------------------------------------------------------------------------
 
 .PHONY: build
-build: ## Build project artifacts
+build: ## Build Python distribution artifacts
 	@echo "[BUILD] Building project..."
+	uv build
 
 # ---------------------------------------------------------------------------
 # Deployment
 # ---------------------------------------------------------------------------
 
+.PHONY: release
+release: ## Run semantic release
+	@echo "[RELEASE] Creating release..."
+	uv run semantic-release version
+
 .PHONY: publish
 publish: ## Publish project artifacts
 	@echo "[PUBLISH] Publishing artifacts..."
-
-.PHONY: deploy
-deploy: ## Deploy project to target environment
-	@echo "[DEPLOY] Deploying to $(ENV)..."
+	uv publish
 
 # ---------------------------------------------------------------------------
 # Maintenance
@@ -80,3 +121,6 @@ deploy: ## Deploy project to target environment
 .PHONY: clean
 clean: ## Clean generated files and artifacts
 	@echo "[CLEAN] Cleaning project..."
+	rm -rf .tox .pytest_cache .ruff_cache .coverage htmlcov
+	rm -rf build dist *.egg-info
+	find . -type d -name __pycache__ -exec rm -rf {} +
