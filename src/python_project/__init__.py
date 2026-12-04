@@ -1,5 +1,5 @@
 """Python Template project"""
-from main import main
+from python_project.main import main
 
 
 __all__ = [
