@@ -87,9 +87,14 @@ test: ## Run automated tests with coverage
 coverage: ## Generate HTML coverage report
 	uv run pytest --cov=python_project --cov-report=term-missing --cov-report=html
 
+
 .PHONY: security
-security: ## Run security check
-	@echo "TODO: Implement security and vulnerability scanning"
+security: ## Run security checks
+	@echo "Running security checks..."
+	uv run pre-commit run gitleaks --all-files
+	uv run pre-commit run bandit --all-files
+	@echo "Security checks completed successfully."
+
 
 # ---------------------------------------------------------------------------
 # Build
