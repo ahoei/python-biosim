@@ -103,7 +103,10 @@ security: ## Run security checks
 .PHONY: build
 build: ## Build Python distribution artifacts
 	@echo "[BUILD] Building project..."
-	uv build
+	rm -rf dist/
+	uv build --out-dir dist/
+	@echo "[BUILD] Distribution artifacts created:"
+	@ls -lh dist/
 
 # ---------------------------------------------------------------------------
 # Deployment
