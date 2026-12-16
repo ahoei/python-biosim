@@ -31,7 +31,7 @@ jobs:
         uses: ./pipeline-templates/security-pipeline
 
   build:
-    name: Quality & Validation
+    name: Build & Publish
     needs: ci
     runs-on: ubuntu-latest
     timeout-minutes: 20
