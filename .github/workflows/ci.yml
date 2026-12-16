@@ -3,13 +3,10 @@ name: CI
 
 on:
   push:
-
+    branches: [main]
   pull_request:
-
   workflow_dispatch:
-
-permissions:
-  contents: read
+  workflow_call:
 
 jobs:
   ci:
@@ -17,21 +14,38 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
+    permissions:
+      contents: read
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@v6
-
-      - name: Set up Python
-        run: uv python install 3.13
+      - name: Install uv & Python
+        uses: ./pipeline-templates/setup
 
       - name: Run CI Lint, Test and publish report
         uses: ./pipeline-templates/test-pipeline
 
       - name: Run CI Security Scans
         uses: ./pipeline-templates/security-pipeline
+
+  build:
+    name: Quality & Validation
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv & Python
+        uses: ./pipeline-templates/setup
 
       - name: Run CI Build & Publish Artifact
         uses: ./pipeline-templates/build-pipeline
