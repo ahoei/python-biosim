@@ -27,7 +27,13 @@ jobs:
       - name: Set up Python
         run: uv python install 3.13
 
-      - name: Run CI pipeline
+      - name: Run CI Tests
+        uses: ./pipeline-templates/ci
+
+      - name: Run CI Security
+        uses: ./pipeline-templates/ci
+
+      - name: Run CI Build
         uses: ./pipeline-templates/ci
 
       - name: Upload package artifact

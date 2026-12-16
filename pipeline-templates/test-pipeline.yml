@@ -16,10 +16,4 @@ runs:
       shell: bash
       run: make coverage
 
-    - name: Security scan
-      shell: bash
-      run: make security
-
-    - name: Build
-      shell: bash
-      run: make build
+    - name: Publish Coverage Report

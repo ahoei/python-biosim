@@ -1,0 +1,9 @@
+name: Build Pipeline
+description: Build package
+
+runs:
+  using: composite
+  steps:
+    - name: Build
+      shell: bash
+      run: make build
