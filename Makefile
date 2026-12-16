@@ -15,11 +15,7 @@ SHELL         := /bin/bash
 PROJECT       ?= python-project
 ENV           ?= development
 VERSION       ?= latest
-PYTHON        ?= 3.13
-SCRIPT        ?= python-project
 
-UV            := uv
-PRE_COMMIT    := $(UV) run pre-commit
 
 # ---------------------------------------------------------------------------
 # Help
@@ -74,6 +70,11 @@ check: ## Run complete Tox validation
 	@echo "[CHECK] Running Tox..."
 	uv run tox
 
+.PHONY: typechck
+typecheck: ## Static type checking
+	@echo "[TYPECHECK] Running Pyright..."
+	uv run pyright
+
 # ---------------------------------------------------------------------------
 # Testing
 # ---------------------------------------------------------------------------
@@ -81,11 +82,11 @@ check: ## Run complete Tox validation
 .PHONY: test
 test: ## Run automated tests with coverage
 	@echo "[TEST] Running test suite..."
-	uv run pytest --cov=python_project --cov-report=term-missing
+	uv run pytest --cov=$(PROJECT) --cov-report=term-missing
 
 .PHONY: coverage
 coverage: ## Generate HTML coverage report
-	uv run pytest --cov=python_project --cov-report=term-missing --cov-report=html
+	uv run pytest --cov=$(PROJECT) --cov-report=term-missing --cov-report=html
 
 
 .PHONY: security
