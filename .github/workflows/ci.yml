@@ -27,19 +27,11 @@ jobs:
       - name: Set up Python
         run: uv python install 3.13
 
-      - name: Run CI Tests
-        uses: ./pipeline-templates/ci
+      - name: Run CI Lint, Test and publish report
+        uses: ./pipeline-templates/test-pipeline
 
-      - name: Run CI Security
-        uses: ./pipeline-templates/ci
+      - name: Run CI Security Scans
+        uses: ./pipeline-templates/security-pipeline
 
-      - name: Run CI Build
-        uses: ./pipeline-templates/ci
-
-      - name: Upload package artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: python-package
-          path: dist/
-          if-no-files-found: error
-          retention-days: 14
+      - name: Run CI Build & Publish Artifact
+        uses: ./pipeline-templates/build-pipeline

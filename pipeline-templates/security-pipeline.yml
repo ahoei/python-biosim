@@ -1,9 +1,0 @@
-name: CI Pipeline
-description: Run mandatory quality and validation checks
-
-runs:
-  using: composite
-  steps:
-    - name: Security scan
-      shell: bash
-      run: make security
