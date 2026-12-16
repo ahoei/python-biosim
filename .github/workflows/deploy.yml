@@ -9,13 +9,21 @@ permissions:
   contents: read
 
 jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
   deploy:
     name: Deploy Production
+    needs: ci
     if: "!contains(github.ref_name, '-beta.')"
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
     environment: production
+
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
 
     steps:
       - name: Checkout repository

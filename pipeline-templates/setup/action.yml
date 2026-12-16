@@ -1,0 +1,11 @@
+name: Setup Pipeline
+description: Install UV and Python on runner
+
+runs:
+  using: composite
+  steps:
+    - name: Install uv
+      uses: astral-sh/setup-uv@v6
+
+    - name: Set up Python
+      run: uv python install 3.13
