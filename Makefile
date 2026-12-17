@@ -88,6 +88,9 @@ test: ## Run automated tests with coverage
 coverage: ## Generate HTML coverage report
 	uv run pytest --cov=src --cov-report=term-missing --cov-report=html
 
+# ---------------------------------------------------------------------------
+# Security
+# ---------------------------------------------------------------------------
 
 .PHONY: security
 security: ## Run security checks
