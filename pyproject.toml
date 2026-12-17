@@ -28,8 +28,6 @@ dev = [
     "tox-uv>=1.37.11",
 ]
 
-
-
 [tool.semantic_release]
 version_toml = ["pyproject.toml:project.version"]
 
@@ -59,8 +57,6 @@ token = { env = "GH_TOKEN" }
 [tool.semantic_release.publish]
 upload_to_vcs_release = true
 
-
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
@@ -68,13 +64,8 @@ python_functions = ["test_*"]
 addopts = "-ra --strict-markers"
 
 [tool.ruff]
-# Maximum line length
 line-length = 100
-
-# Python version targeted by the project
 target-version = "py313"
-
-# Directories to exclude
 extend-exclude = [
     ".venv",
     "build",
@@ -101,7 +92,7 @@ line-ending = "auto"
 
 [tool.coverage.run]
 branch = true
-source = ["python_project"]
+source = ["src"]
 
 [tool.coverage.report]
 show_missing = true
@@ -115,7 +106,7 @@ env_list = ["py313", "lint"]
 [tool.tox.env_run_base]
 dependency_groups = ["dev"]
 commands = [
-    ["pytest", "--cov=python_project", "--cov-report=term-missing"],
+    ["pytest", "--cov=src", "--cov-report=term-missing"],
 ]
 
 [tool.tox.env.lint]

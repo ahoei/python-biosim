@@ -82,11 +82,11 @@ typecheck: ## Static type checking
 .PHONY: test
 test: ## Run automated tests with coverage
 	@echo "[TEST] Running test suite..."
-	uv run pytest --cov=python_project --cov-report=term-missing
+	uv run pytest --cov=src --cov-report=term-missing
 
 .PHONY: coverage
 coverage: ## Generate HTML coverage report
-	uv run pytest --cov=python_project --cov-report=term-missing --cov-report=html
+	uv run pytest --cov=src --cov-report=term-missing --cov-report=html
 
 
 .PHONY: security
